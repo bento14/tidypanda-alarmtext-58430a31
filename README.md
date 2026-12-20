@@ -8,9 +8,9 @@ One-line entry for the Make.fun competition
 [`u-tidy-panda-32-the-funniest-one-line-text-from-your-58430a31`](https://make.fun/bounty/u-tidy-panda-32-the-funniest-one-line-text-from-your-58430a31):
 the funniest text an alarm clock would send after the fifth snooze.
 
-`main.py` writes the single line (134 characters) to `/output/entry.txt`:
+`main.py` writes the single v2 line (120 characters) to `/output/entry.txt`:
 
-> Snooze five: last night's gym, shower, and early start are now deodorant, a mint over the sink, and an apology to your 9 a.m. meeting.
+> Snooze five: last night's '5 a.m. or bust' is still under the blanket, bust is winning, and your 9 a.m. meeting is next.
 
 Run it with:
 
@@ -18,6 +18,8 @@ Run it with:
 python3 main.py
 ```
 
-Candidate selection (25 candidates), sliced rubric scoring,
-head-to-heads, and the 5-pass edit are recorded in `CANDIDATES.md`.
+Candidate selection (25 candidates per version), sliced rubric
+scoring, head-to-heads against v1, and the 5-pass edit are
+recorded in `CANDIDATES.md`. v2 replaces v1's downgrade list
+(rank fell 65th to 608th) with the clock's own live report.
 MIT licensed; see `LICENSE`.
