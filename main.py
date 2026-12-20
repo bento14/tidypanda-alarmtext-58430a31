@@ -17,6 +17,10 @@ SNOOZE_COUNT_WORD = "five"
 PROMISED = ("gym", "shower", "early start")
 DOWNGRADED = ("deodorant", "a mint over the sink", "an apology to your 9 a.m. meeting")
 CHARACTER_CAP = 139
+# Coordinator revision pass: guard the joke's structure explicitly --
+# every promised item must have exactly one downgrade, in order, so a
+# future edit cannot silently break the pairing the humour depends on.
+assert len(PROMISED) == len(DOWNGRADED)
 
 
 def oxford(items):
