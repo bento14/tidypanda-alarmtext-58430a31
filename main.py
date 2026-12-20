@@ -1,47 +1,68 @@
-"""Alarm text after the fifth snooze.
+"""Alarm text after the fifth snooze, v2.
 
-Second pass (thinking_revised): instead of one frozen string, the line
-is assembled from the two lists the joke actually contrasts — last
-night's promised morning and what five snoozes downgraded it to — so
-each promised item is paired with its collapse (gym -> deodorant,
-shower -> a mint over the sink, early start -> an apology to the
-9 a.m. meeting) and the pairing is asserted, not assumed. The frame
-"Snooze five:" is the clock texting its owner; the meeting apology
-stays last, as the concrete consequence. One line, 1-139 characters,
-written to /output/entry.txt.
+Second pass (thinking_revised): v1 was a three-item downgrade
+list, which reads as a narrator's report rather than the clock
+texting (judge criterion 5), and it fell from 65th to 608th.
+The v2 line is assembled from the three beats the joke actually
+escalates through, so each beat can be checked against the
+criterion it carries: the snooze count and last night's promise
+(C1/C3, "5 a.m. or bust"), the present-tense blanket scene with
+the twist that bust itself is winning (C2/C4), and the 9 a.m.
+meeting as the next victim, kept last as the concrete
+consequence (C3). The frame is the clock's own live report.
+One line, 1-139 characters, written to /output/entry.txt.
 """
 
 import os
+from pathlib import Path
 
-SNOOZE_COUNT_WORD = "five"
-PROMISED = ("gym", "shower", "early start")
-DOWNGRADED = ("deodorant", "a mint over the sink", "an apology to your 9 a.m. meeting")
+# Beat 1: the fifth snooze, addressed as a text, plus the
+# promise made last night that the clock is holding him to.
+PROMISE = "Snooze five: last night's '5 a.m. or bust'"
+# Beat 2: where that promise physically is now, and the twist:
+# bust is not a failure state, it is the winning side.
+SCENE = "is still under the blanket, bust is winning"
+# Beat 3: the deadline that pays for it, last on purpose.
+CONSEQUENCE = "and your 9 a.m. meeting is next"
 CHARACTER_CAP = 139
-# Coordinator revision pass: guard the joke's structure explicitly --
-# every promised item must have exactly one downgrade, in order, so a
-# future edit cannot silently break the pairing the humour depends on.
-assert len(PROMISED) == len(DOWNGRADED)
 
 
-def oxford(items):
-    return ", ".join(items[:-1]) + f", and {items[-1]}"
+def validate(text):
+    """Gate-check the assembled line; raise (not assert, so the
+    checks survive `python -O`) on any rule the bounty states."""
+    if not 1 <= len(text) <= CHARACTER_CAP:
+        raise ValueError(f"entry is {len(text)} chars, gate is 1-{CHARACTER_CAP}")
+    if text != text.strip() or not text.strip():
+        raise ValueError("entry must not have surrounding white space")
+    if any(ch in text for ch in "\n\r\t"):
+        raise ValueError("must stay one line")
+    if "  " in text:
+        raise ValueError("no double spaces")
+    if not text.startswith("Snooze five:"):
+        raise ValueError("the clock texts after the fifth snooze")
+    if "blanket" not in text or "9 a.m. meeting" not in text:
+        raise ValueError("concrete morning detail must stay in")
+    if not text.endswith("is next."):
+        raise ValueError("the meeting consequence lands last")
+    return text
 
 
 def entry():
-    assert len(PROMISED) == len(DOWNGRADED) == 3
-    return (
-        f"Snooze {SNOOZE_COUNT_WORD}: last night's {oxford(PROMISED)} "
-        f"are now {oxford(DOWNGRADED)}."
-    )
+    for beat in (PROMISE, SCENE, CONSEQUENCE):
+        if not beat or beat != beat.strip():
+            raise ValueError(f"malformed beat: {beat!r}")
+    return validate(f"{PROMISE} {SCENE}, {CONSEQUENCE}.")
 
 
 def main():
     text = entry()
-    assert 1 <= len(text) <= CHARACTER_CAP, len(text)
-    assert "\n" not in text and text.strip() == text
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(text)
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target = out_dir / "entry.txt"
+    tmp = out_dir / ".entry.txt.tmp"
+    tmp.write_bytes(text.encode("utf-8"))
+    os.replace(tmp, target)
+    print(len(text), text)
 
 
 if __name__ == "__main__":
