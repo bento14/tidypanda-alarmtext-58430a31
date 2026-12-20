@@ -101,3 +101,90 @@ meeting, so good luck with that."
 ## Final entry (134 characters, gate 1–139)
 
 Snooze five: last night's gym, shower, and early start are now deodorant, a mint over the sink, and an apology to your 9 a.m. meeting.
+
+## v2 upgrade (2026-12-20, rank fell r1 65/4711 -> r2 608/5875)
+
+WHY THAT SKILL: one-liner dinilai pairwise humor/originality/
+specificity; premise+twist konkret baru harus menang head-to-head
+lawan v1 per kriteria RULES. SKILL: copywriter (25 candidates,
+clarity over cleverness, 5-pass edit) + eval-frameworks (sliced
+rubric per criterion, head-to-head gate, never aggregate-only).
+Both SKILL.md read fully, security-checked methodology-only.
+Fee re-verified free: kit CLI fee show HTTP 404 no_entry_fee.
+Quota: can submit now, 4 of 5 left today. v1's three-item
+downgrade list read as a narrator's report (weak C5 clock voice)
+and list jokes are common in this field; v2 needs the clock
+itself texting, one fresh premise, concrete detail.
+
+### 25 new candidates
+
+1. Snooze five: I have promoted your 9 a.m. meeting to a surprise and your shower to a rumor.
+2. That's five. Your toothbrush has stopped waiting and started telling people you moved.
+3. Snooze five: last night you set me for '5 a.m. or bust'; this morning bust is doing great.
+4. Five. I rang for the gym; the blanket answered and said you were in a meeting with it.
+5. Snooze five: your running shoes just learned what 'tomorrow' means in this house.
+6. That's five snoozes. Even the cold floor has given up expecting your feet.
+7. Snooze five: I've moved your 9 a.m. meeting to the 'per my last email' folder.
+8. Snooze five: your coffee maker just filed a missing-person report and named the blanket.
+9. That's five. Last night's 'new me' left a note: he also snoozed.
+10. Snooze five: I now ring exclusively for the blanket, which has never once missed.
+11. Five snoozes: your gym bag by the door has started charging rent for the guilt.
+12. Snooze five. The shower is cold, the floor is cold, and only your excuses are warmed up.
+13. That's five. Your 9 a.m. meeting just saw your location: still horizontal, still negotiating.
+14. Snooze five: congratulations, you've turned 'five more minutes' into a 45-minute documentary.
+15. Five. I have rung longer than your last relationship with a morning routine.
+16. Snooze five: your pillow now knows your schedule better than your calendar does.
+17. That's five. Even your snooze thumb just asked for a coffee break.
+18. Snooze five: last night you set me for sunrise; I'm now basically a lunch bell.
+19. Five snoozes in, your blanket has a better attendance record than you do.
+20. Snooze five: I've told your toothpaste you're 'running late' since Tuesday.
+21. Snooze five: your meeting starts in 20, your shower in theory, your dignity in the group chat.
+22. Five. The cold floor sent a scout (your left foot); it came back with no survivors.
+23. Snooze five: I quit ringing for you; I'm ringing for the version of you who set me last night.
+24. That's five. Last night's 'new me' set me for 5 a.m.; he just snoozed me from inside the blanket.
+25. Snooze five: last night's '5 a.m. or bust' is still under the blanket, bust is winning, and your 9 a.m. meeting is next.
+
+### Sliced rubric (top 6 + v1, /5, internal simulation)
+
+| # | C1 premise | C2 funny | C3 specific | C4 relatable | C5 clock voice | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| 25 bust winning | 5 | 5 | 5 | 5 | 5 | 25 |
+| 3 bust doing great | 5 | 5 | 4 | 5 | 5 | 24 |
+| 24 new me snoozed | 5 | 5 | 4 | 5 | 4 | 23 |
+| 14 documentary | 5 | 4 | 5 | 5 | 4 | 23 |
+| 22 cold-floor scout | 4 | 5 | 5 | 4 | 4 | 22 |
+| 2 toothbrush moved | 4 | 5 | 4 | 4 | 5 | 22 |
+| v1 downgrade list | 5 | 4 | 5 | 5 | 3 | 22 |
+
+Slices: #3 is #25 without blanket/meeting detail (C3). #14's
+45-minute math is specific but the clock is a congrats narrator
+(C5). #22 loses C1 (fifth snooze only implied by "Five.").
+v1 loses C5: a three-item report, not the clock texting.
+
+### Head-to-head gate vs v1 (criteria in order)
+
+- #25 vs v1: C1 tie (both fifth-snooze texts). C2 decides:
+  "bust is winning" turns last night's own words into the
+  opponent, then "your 9 a.m. meeting is next" escalates;
+  v1's list is three parallel downgrades with no escalation.
+  C5 also #25 (clock reporting live). Winner #25.
+- #25 vs #3: same premise; #25 wins C3 (blanket + meeting).
+- #25 vs #24: C2 near tie; #25 wins C3/C5 (meeting deadline,
+  text-report voice vs scene narration).
+
+### 5-pass edit on #25
+
+Draft: "Snooze five update: last night you told me '5 a.m. or
+bust' and honestly bust is currently winning under the blanket
+while your 9 a.m. meeting waits, so good luck."
+1. Structure: snooze count -> last night's promise -> blanket
+   present -> meeting consequence last.
+2. Cuts (~25%): dropped "update", "honestly", "currently",
+   "so good luck" (explains after landing).
+3. Clarity: "bust is winning" reads in one pass.
+4. Voice aloud: deadpan live report, three beats, text-like.
+5. Power: final words "is next" — the meeting as next victim.
+
+### v2 final entry (120 characters, gate 1-139)
+
+Snooze five: last night's '5 a.m. or bust' is still under the blanket, bust is winning, and your 9 a.m. meeting is next.
