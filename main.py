@@ -42,6 +42,8 @@ def validate(text):
         raise ValueError("the clock texts after the fifth snooze")
     if "blanket" not in text or "9 a.m. meeting" not in text:
         raise ValueError("concrete morning detail must stay in")
+    if "bust is winning" not in text:
+        raise ValueError("the twist is bust winning, not merely bust")
     if not text.endswith("is next."):
         raise ValueError("the meeting consequence lands last")
     return text
